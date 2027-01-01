@@ -32,7 +32,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
           </Link>
         ) : (
           <p className="mt-8 max-w-[44ch] rounded-xl border border-snow/15 bg-graphite p-5">
-            Курсийг бэлтгэж байна. Нээгдэхэд QPay-ээр нэг удаа төлж авна.
+            Курсийг бэлтгэж байна. Нээгдэхэд QPay-ээр төлж авна.
           </p>
         )}
       </div>
