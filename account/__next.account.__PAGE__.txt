@@ -1,0 +1,47 @@
+1:"$Sreact.fragment"
+2:"/ai-hicheel/_next/static/chunks/3wbcs0z514m81.js"
+3:I[2971,["$2"],"Header"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+d:"/ai-hicheel/_next/static/chunks/3sug42svbljid.js"
+e:I[2222,["$2","$d"],"AccountView"]
+f:I[97367,["$2"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+:HL["/ai-hicheel/_next/static/chunks/1wbz4om1yo7iy.css","style"]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"shell min-h-[80svh] py-16 lg:py-24","children":["$","$Le",null,{}]}],[["$","script","script-0",{"src":"/ai-hicheel/_next/static/chunks/3sug42svbljid.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$8"}}]]
+9:[["children",{"s":"account","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ai-hicheel/_next/static/chunks/1wbz4om1yo7iy.css","precedence":"next"}],["$","script","script-0",{"src":"/ai-hicheel/_next/static/chunks/3wbcs0z514m81.js","async":true}]],["$","html",null,{"lang":"mn","data-scroll-behavior":"smooth","className":"vPgAha_variable","children":["$","body",null,{"className":"font-sans","children":[["$","a",null,{"href":"#main","className":"fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-ink px-5 py-3 font-medium text-white focus:translate-y-0","children":"Үндсэн хэсэг рүү очих"}],["$","$L3",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"className":"outline-none","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"shell grid min-h-[70svh] content-center justify-items-start gap-5","children":[["$","h1",null,{"className":"text-display","children":"Хуудас олдсонгүй"}],["$","p",null,{"className":"text-muted","children":"Хаяг буруу эсвэл хуудас зөөгдсөн байж магадгүй."}],["$","$L6",null,{"href":"/","className":"pill","children":"Нүүр хуудас руу буцах"}]]}],[]]}]}],["$","footer",null,{"className":"bg-ink text-white","children":["$","div",null,{"className":"shell flex flex-wrap justify-between gap-10 py-12","children":[["$","div",null,{"children":[["$","p",null,{"className":"flex items-center gap-2.5 text-lg font-bold","children":[["$","svg",null,{"viewBox":"0 0 32 32","width":34,"height":34,"aria-hidden":"true","children":[["$","rect",null,{"width":"32","height":"32","rx":"9","fill":"#12694a"}],["$","path",null,{"d":"M8 9h16v11.5H15L10.5 24v-3.5H8Z","fill":"#fff"}]]}],"AI хичээл"]}],["$","p",null,{"className":"mt-3 max-w-[34ch]","children":"Анхлан суралцагчдад зориулсан монгол хичээл."}]]}],["$","nav",null,{"aria-label":"Бүх курс","children":["$","ul",null,{"children":[["$","li","ehlel",{"children":["$","$L6",null,{"href":"/courses/ehlel","className":"inline-flex min-h-11 items-center font-bold underline-offset-4 hover:underline","children":"AI-ийн эхлэл"}]}],["$","li","ajil",{"children":["$","$L6",null,{"href":"/courses/ajil","className":"inline-flex min-h-11 items-center font-bold underline-offset-4 hover:underline","children":"AI-г ажилдаа ашиглах"}]}],["$","li","kontent",{"children":["$","$L6",null,{"href":"/courses/kontent","className":"inline-flex min-h-11 items-center font-bold underline-offset-4 hover:underline","children":"AI-аар контент бүтээх"}]}]]}]}],["$","p",null,{"className":"w-full border-t border-white/20 pt-6 text-sm text-white/80","children":["Гэрэл зураг:"," ",[["$","span","uudammendsaikhan",{"children":[false,["$","a",null,{"href":"https://unsplash.com/photos/PLvMXk0OOcw","className":"underline underline-offset-4 hover:no-underline","children":"uudammendsaikhan"}]]}],["$","span","windows",{"children":[", ",["$","a",null,{"href":"https://unsplash.com/photos/rdiN0sC2RJ0","className":"underline underline-offset-4 hover:no-underline","children":"windows"}]]}],["$","span","dan__burton",{"children":[", ",["$","a",null,{"href":"https://unsplash.com/photos/ZHHVvXNdMW0","className":"underline underline-offset-4 hover:no-underline","children":"dan__burton"}]]}],["$","span","iamstevedaniel",{"children":[", ",["$","a",null,{"href":"https://unsplash.com/photos/PWlf4B38YJ8","className":"underline underline-offset-4 hover:no-underline","children":"iamstevedaniel"}]]}],["$","span","aruntemme",{"children":[", ",["$","a",null,{"href":"https://unsplash.com/photos/XHRaxIB8IiY","className":"underline underline-offset-4 hover:no-underline","children":"aruntemme"}]]}]]," ","(Unsplash)"]}]]}]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Миний бүртгэл | AI хичээл"}],["$","meta","1",{"name":"description","content":"AI-г монгол хэлээр, эхнээс нь сурах богино хичээлүүд. Эхний гурван хичээл үнэгүй."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","meta","3",{"property":"og:title","content":"Миний бүртгэл | AI хичээл"}],["$","meta","4",{"property":"og:description","content":"AI-г монгол хэлээр, эхнээс нь сурах богино хичээлүүд. Эхний гурван хичээл үнэгүй."}],"$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26"]}]}],null]}],"$L27"]}],"p":"$@28","v":null,"s":"$8"}},"u":"$@29","b":"njDsJDwZYJZC_ZUYdBdVr"}
+2a:I[27201,["$2"],"IconMark"]
+11:null
+17:["$","meta","5",{"property":"og:site_name","content":"AI хичээл"}]
+18:["$","meta","6",{"property":"og:locale","content":"mn_MN"}]
+19:["$","meta","7",{"property":"og:image","content":"https://telmxxn.github.io/ai-hicheel/share.jpg"}]
+1a:["$","meta","8",{"property":"og:image:width","content":"1200"}]
+1b:["$","meta","9",{"property":"og:image:height","content":"630"}]
+1c:["$","meta","10",{"property":"og:image:alt","content":"AI-г монголоор, эхнээс нь"}]
+1d:["$","meta","11",{"property":"og:type","content":"website"}]
+1e:["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}]
+1f:["$","meta","13",{"name":"twitter:title","content":"Миний бүртгэл | AI хичээл"}]
+20:["$","meta","14",{"name":"twitter:description","content":"AI-г монгол хэлээр, эхнээс нь сурах богино хичээлүүд. Эхний гурван хичээл үнэгүй."}]
+21:["$","meta","15",{"name":"twitter:image","content":"https://telmxxn.github.io/ai-hicheel/share.jpg"}]
+22:["$","meta","16",{"name":"twitter:image:alt","content":"AI-г монголоор, эхнээс нь"}]
+23:["$","meta","17",{"name":"twitter:image:width","content":"1200"}]
+24:["$","meta","18",{"name":"twitter:image:height","content":"630"}]
+25:["$","link","19",{"rel":"icon","href":"/ai-hicheel/icon.svg?icon.20i8ajk-3txp6.svg","sizes":"any","type":"image/svg+xml"}]
+26:["$","$L2a","20",{}]
+27:["$","meta",null,{"name":"next-size-adjust","content":""}]
+8:300
+29:true
+8:C
+a:"$undefined"
+7:"$undefined"
+28:"$undefined"
+12:"$undefined"
