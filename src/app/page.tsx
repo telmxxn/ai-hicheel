@@ -30,7 +30,7 @@ export default function HomePage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-night text-white">
-        <Image src={city} alt="" priority unoptimized className="drift absolute inset-0 -z-20 size-full object-cover object-top" />
+        <Image src={city} alt="" priority unoptimized placeholder="blur" className="drift absolute inset-0 -z-20 size-full object-cover object-top" />
         <div className="absolute inset-0 -z-10 bg-night/65 lg:bg-transparent lg:bg-linear-to-r lg:from-night/90 lg:via-night/60 lg:to-transparent" />
         <div className="shell grid items-center gap-10 py-12 lg:min-h-[min(46rem,calc(100svh-4.25rem))] lg:grid-cols-[6fr_6fr] lg:gap-16 lg:py-16">
           <div>
