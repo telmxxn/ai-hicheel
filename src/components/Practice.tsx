@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import type { LessonContent } from "@/data/courses";
-import { markDone } from "@/lib/progress";
+import { markDone } from "@/lib/account";
 
 interface PracticeProps {
   id: string;

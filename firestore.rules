@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each person reads and writes only their own list of finished lessons.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['done'])
+        && request.resource.data.done is list
+        && request.resource.data.done.size() <= 200;
+    }
+    // Everything else is closed.
+  }
+}
