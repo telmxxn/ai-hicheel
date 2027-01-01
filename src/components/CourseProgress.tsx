@@ -10,7 +10,7 @@ export function CourseProgress({ course, lessons }: { course: string; lessons: s
     <div className="flex items-center gap-3 text-sm font-bold">
       <div aria-hidden="true" className="h-3 flex-1 overflow-hidden rounded-full bg-line">
         <div
-          className="h-full rounded-full bg-sun transition-[width] duration-300"
+          className="h-full rounded-full bg-green transition-[width] duration-300"
           style={{ width: `${(count / lessons.length) * 100}%` }}
         />
       </div>

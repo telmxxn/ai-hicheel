@@ -68,7 +68,7 @@ export function AccountView() {
           const count = lessons.filter((lesson) => done.has(`${slug}/${lesson.slug}`)).length;
           return (
             <li key={slug} className="border-b border-line">
-              <Link href={`/courses/${slug}`} className="flex min-h-16 items-center gap-4 px-2 py-3 hover:bg-sky">
+              <Link href={`/courses/${slug}`} className="flex min-h-16 items-center gap-4 px-2 py-3 hover:bg-mist">
                 <span className="flex-1 text-lg">{title}</span>
                 <span className="text-muted">
                   {count} / {lessons.length}

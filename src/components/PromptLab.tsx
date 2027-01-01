@@ -36,7 +36,7 @@ export function PromptLab() {
   const [on, setOn] = useState<Record<Key, boolean>>({ who: false, facts: false, form: false });
 
   return (
-    <div className="grid w-full overflow-hidden rounded-3xl border-2 border-line bg-white md:grid-cols-2">
+    <div className="grid w-full overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-2">
       <div className="p-5 sm:p-7">
         <p className="text-sm font-bold text-muted">Таны асуулт</p>
         <p className="mt-2 md:min-h-44">
@@ -59,7 +59,7 @@ export function PromptLab() {
               type="button"
               aria-pressed={on[key]}
               onClick={() => setOn({ ...on, [key]: !on[key] })}
-              className="min-h-11 rounded-xl border-2 border-edge px-4 font-bold hover:bg-sky aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+              className="min-h-11 rounded-xl border border-edge px-4 font-bold hover:bg-mist aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
             >
               {label}
             </button>
@@ -68,9 +68,11 @@ export function PromptLab() {
       </div>
       <div className="bg-ink p-5 text-white sm:p-7">
         <p className="text-sm font-bold text-white/80">AI-ийн хариултын жишээ</p>
-        <p aria-live="polite" className="mt-2 min-h-36 text-lg leading-relaxed whitespace-pre-line">
-          {sampleAnswer(on)}
-        </p>
+        <div aria-live="polite" className="mt-2 min-h-36">
+          <p key={sampleAnswer(on)} className="rise text-lg leading-relaxed whitespace-pre-line">
+            {sampleAnswer(on)}
+          </p>
+        </div>
       </div>
     </div>
   );

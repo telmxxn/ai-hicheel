@@ -11,7 +11,7 @@ const words: Record<Mode, { title: string; submit: string }> = {
   reset: { title: "Нууц үг сэргээх", submit: "Холбоос авах" },
 };
 
-const field = "mt-2 block min-h-12 w-full rounded-xl border-2 border-edge bg-white px-4";
+const field = "mt-2 block min-h-12 w-full rounded-xl border border-edge bg-white px-4";
 const link = "inline-flex min-h-11 items-center underline underline-offset-4 hover:no-underline";
 
 export function AccountForm() {

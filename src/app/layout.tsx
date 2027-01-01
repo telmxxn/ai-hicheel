@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
+import { Golos_Text } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { siteUrl } from "@/data/site";
 import "./globals.css";
 
 // Has Ө and Ү. Many Google fonts list cyrillic-ext without them.
-const text = Nunito({
+const text = Golos_Text({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   variable: "--font-text",
 });
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "AI хичээл",
     locale: "mn_MN",
     type: "website",
-    images: [{ url: `${siteUrl}/share.png`, width: 1200, height: 630, alt: "AI-г монголоор, эхнээс нь" }],
+    images: [{ url: `${siteUrl}/share.jpg`, width: 1200, height: 630, alt: "AI-г монголоор, эхнээс нь" }],
   },
   twitter: { card: "summary_large_image" },
 };

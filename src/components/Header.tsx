@@ -10,9 +10,9 @@ const link = "flex min-h-11 items-center px-3 font-bold whitespace-nowrap hover:
 export function Header() {
   const { status } = useAccount();
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-line bg-white">
+    <header className="sticky top-0 z-40 border-b border-line bg-white">
       <div className="shell flex h-17 items-center gap-1 sm:gap-2">
-        <Link href="/" className="mr-auto flex min-h-11 items-center gap-2.5 text-lg font-extrabold whitespace-nowrap">
+        <Link href="/" className="mr-auto flex min-h-11 items-center gap-2.5 text-lg font-bold whitespace-nowrap">
           <Mark />
           <span className={status === "off" ? undefined : "max-sm:sr-only"}>AI хичээл</span>
         </Link>
@@ -31,7 +31,7 @@ export function Header() {
         )}
         <Link
           href={firstLesson}
-          className="flex min-h-11 items-center rounded-xl bg-green px-4 font-extrabold whitespace-nowrap text-white hover:bg-green-deep"
+          className="flex min-h-11 items-center rounded-xl bg-green px-4 font-bold whitespace-nowrap text-white hover:bg-green-deep"
         >
           Үнэгүй эхлэх
         </Link>

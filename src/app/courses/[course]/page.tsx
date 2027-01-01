@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseProgress } from "@/components/CourseProgress";
 import { LessonList } from "@/components/LessonList";
-import { CourseArt } from "@/components/scenes";
 import { courses, findCourse } from "@/data/courses";
+import { coursePhoto } from "@/photos";
 
 export const dynamicParams = false;
 
@@ -22,8 +23,8 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
 
   return (
     <>
-      <div className="bg-sky">
-        <div className="shell grid items-center gap-8 py-10 md:grid-cols-[1fr_20rem] lg:py-16">
+      <div className="bg-mist">
+        <div className="shell grid items-center gap-8 py-10 md:grid-cols-[1fr_26rem] lg:py-16">
           <div>
             <h1 className="text-display text-balance">{title}</h1>
             <p className="mt-4 max-w-[56ch] text-lg">{description}</p>
@@ -37,12 +38,12 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
               </p>
             )}
           </div>
-          <CourseArt course={slug} className="w-full rounded-3xl max-md:hidden" />
+          <Image src={coursePhoto[slug]} alt="" priority unoptimized className="aspect-[3/2] w-full rounded-2xl object-cover" />
         </div>
       </div>
       <section aria-labelledby="lessons" className="shell max-w-4xl py-12 lg:py-16">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
-          <h2 id="lessons" className="text-2xl font-extrabold">
+          <h2 id="lessons" className="text-2xl font-bold">
             Хичээлүүд
           </h2>
           {free && (
