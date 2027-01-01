@@ -11,7 +11,7 @@ const words: Record<Mode, { title: string; submit: string }> = {
   reset: { title: "Нууц үг сэргээх", submit: "Холбоос авах" },
 };
 
-const field = "mt-2 block min-h-12 w-full rounded-xl border border-snow/25 bg-graphite px-4";
+const field = "mt-2 block min-h-12 w-full rounded-xl border-2 border-edge bg-white px-4";
 const link = "inline-flex min-h-11 items-center underline underline-offset-4 hover:no-underline";
 
 export function AccountForm() {
@@ -49,13 +49,13 @@ export function AccountForm() {
   return (
     <div className="max-w-md">
       <h1 className="text-display">{words[mode].title}</h1>
-      <p className="mt-4 text-ash">
+      <p className="mt-4 text-muted">
         {mode === "reset"
           ? "Имэйлээ бичвэл шинэ нууц үг тохируулах холбоос илгээнэ."
           : "Үзсэн хичээл тань бүртгэлд хадгалагдаж, аль ч төхөөрөмж дээр харагдана."}
       </p>
       <form onSubmit={submit} className="mt-8 grid gap-5">
-        <label>
+        <label className="font-bold">
           Имэйл
           <input
             type="email"
@@ -67,7 +67,7 @@ export function AccountForm() {
           />
         </label>
         {mode !== "reset" && (
-          <label>
+          <label className="font-bold">
             Нууц үг
             <input
               key={mode}
@@ -81,7 +81,7 @@ export function AccountForm() {
               className={field}
             />
             {mode === "up" && (
-              <span id="password-hint" className="mt-2 block text-sm text-ash">
+              <span id="password-hint" className="mt-2 block text-sm font-normal text-muted">
                 8-аас доошгүй тэмдэгт
               </span>
             )}
@@ -96,7 +96,7 @@ export function AccountForm() {
         <button
           type="submit"
           disabled={busy}
-          className="min-h-12 rounded-xl bg-blue px-6 font-medium hover:bg-blue-deep disabled:cursor-default disabled:opacity-60"
+          className="button disabled:cursor-default disabled:opacity-60"
         >
           {busy ? "Түр хүлээнэ үү" : words[mode].submit}
         </button>

@@ -19,7 +19,7 @@ function VerifyNotice() {
   }, []);
 
   return (
-    <div className="mt-8 max-w-xl rounded-xl border border-snow/15 bg-graphite p-5">
+    <div className="mt-8 max-w-xl rounded-xl border border-line bg-white p-5">
       <p>Имэйлээ баталгаажуулаарай. Илгээсэн холбоос дээр дарахад хангалттай.</p>
       <button
         type="button"
@@ -33,7 +33,7 @@ function VerifyNotice() {
       >
         Дахин илгээх
       </button>
-      <p role="status" className="mt-3 text-sm text-ash empty:hidden">
+      <p role="status" className="mt-3 text-sm text-muted empty:hidden">
         {message}
       </p>
     </div>
@@ -49,7 +49,7 @@ export function AccountView() {
     return (
       <>
         <h1 className="text-display">Бүртгэл удахгүй нээгдэнэ</h1>
-        <p className="mt-4 max-w-[52ch] text-ash">
+        <p className="mt-4 max-w-[52ch] text-muted">
           Одоогоор үзсэн хичээл тань энэ хөтөч дээр хадгалагдаж байна. Үнэгүй хичээлд бүртгэл хэрэггүй.
         </p>
       </>
@@ -61,16 +61,16 @@ export function AccountView() {
   return (
     <>
       <h1 className="text-display">Миний хичээл</h1>
-      <p className="mt-4 break-words text-ash">{account.email}</p>
+      <p className="mt-4 break-words text-muted">{account.email}</p>
       {!account.verified && <VerifyNotice />}
-      <ul className="mt-10 max-w-3xl border-t border-snow/15">
+      <ul className="mt-10 max-w-3xl border-t border-line">
         {courses.map(({ slug, title, lessons }) => {
           const count = lessons.filter((lesson) => done.has(`${slug}/${lesson.slug}`)).length;
           return (
-            <li key={slug} className="border-b border-snow/15">
-              <Link href={`/courses/${slug}`} className="flex min-h-16 items-center gap-4 px-2 py-3 hover:bg-snow/5">
+            <li key={slug} className="border-b border-line">
+              <Link href={`/courses/${slug}`} className="flex min-h-16 items-center gap-4 px-2 py-3 hover:bg-sky">
                 <span className="flex-1 text-lg">{title}</span>
-                <span className="text-ash">
+                <span className="text-muted">
                   {count} / {lessons.length}
                 </span>
               </Link>

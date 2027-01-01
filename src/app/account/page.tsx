@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Миний бүртгэл", robots: 
 
 export default function AccountPage() {
   return (
-    <div className="shell min-h-[80svh] pt-36 pb-28">
+    <div className="shell min-h-[80svh] py-16 lg:py-24">
       <AccountView />
     </div>
   );

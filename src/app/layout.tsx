@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
+import { Nunito } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { siteUrl } from "@/data/site";
 import "./globals.css";
 
 // Has Ө and Ү. Many Google fonts list cyrillic-ext without them.
-const text = Onest({
+const text = Nunito({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   variable: "--font-text",
 });
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#0c0c0d" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="mn" className={text.variable}>
+    <html lang="mn" data-scroll-behavior="smooth" className={text.variable}>
       <body className="font-sans">
         <a
           href="#main"
-          className="fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-snow px-5 py-3 font-medium text-charcoal focus:translate-y-0"
+          className="fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-ink px-5 py-3 font-medium text-white focus:translate-y-0"
         >
           Үндсэн хэсэг рүү очих
         </a>

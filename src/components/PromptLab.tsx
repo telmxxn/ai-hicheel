@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 const parts = [
   { key: "who", label: "Хэнд зориулсан", text: "Ойролцоох их сургуулийн оюутнуудад зориул." },
@@ -36,17 +36,19 @@ export function PromptLab() {
   const [on, setOn] = useState<Record<Key, boolean>>({ who: false, facts: false, form: false });
 
   return (
-    <div className="object-shadow grid w-full max-w-4xl overflow-hidden rounded-2xl bg-graphite text-snow md:grid-cols-2">
+    <div className="grid w-full overflow-hidden rounded-3xl border-2 border-line bg-white md:grid-cols-2">
       <div className="p-5 sm:p-7">
-        <p className="text-sm text-ash">Таны асуулт</p>
+        <p className="text-sm font-bold text-muted">Таны асуулт</p>
         <p className="mt-2 md:min-h-44">
           Цайны газрынхаа Facebook постыг бич.
           {parts.map(({ key, text }) =>
             on[key] ? (
-              <span key={key} className="text-[#a9b9ff]">
+              <Fragment key={key}>
                 {" "}
-                {text}
-              </span>
+                <span className="rounded bg-sun/45 box-decoration-clone px-1">
+                  {text}
+                </span>
+              </Fragment>
             ) : null,
           )}
         </p>
@@ -57,15 +59,15 @@ export function PromptLab() {
               type="button"
               aria-pressed={on[key]}
               onClick={() => setOn({ ...on, [key]: !on[key] })}
-              className="min-h-11 rounded-full border border-snow/35 px-4 text-sm font-medium hover:border-snow aria-pressed:border-blue aria-pressed:bg-blue"
+              className="min-h-11 rounded-xl border-2 border-edge px-4 font-bold hover:bg-sky aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
             >
               {label}
             </button>
           ))}
         </div>
       </div>
-      <div className="bg-snow p-5 text-charcoal sm:p-7">
-        <p className="text-sm text-charcoal/65">AI-ийн хариултын жишээ</p>
+      <div className="bg-ink p-5 text-white sm:p-7">
+        <p className="text-sm font-bold text-white/80">AI-ийн хариултын жишээ</p>
         <p aria-live="polite" className="mt-2 min-h-36 text-lg leading-relaxed whitespace-pre-line">
           {sampleAnswer(on)}
         </p>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CourseProgress } from "@/components/CourseProgress";
 import { LessonList } from "@/components/LessonList";
 import { Practice } from "@/components/Practice";
 import { courses, findCourse, type Block } from "@/data/courses";
@@ -33,24 +34,24 @@ function BlockView({ block }: { block: Block }) {
     case "text":
       return <p className="mt-4">{block.text}</p>;
     case "heading":
-      return <h2 className="mt-10 text-2xl tracking-tight">{block.text}</h2>;
+      return <h2 className="mt-10 text-2xl font-extrabold">{block.text}</h2>;
     case "points":
       return (
-        <dl className="mt-4 border-t border-snow/15">
+        <dl className="mt-4 border-t-2 border-line">
           {block.items.map(({ term, text }) => (
-            <div key={term} className="grid gap-x-6 border-b border-snow/15 py-3 sm:grid-cols-[11rem_1fr]">
+            <div key={term} className="grid gap-x-6 border-b-2 border-line py-3 sm:grid-cols-[11rem_1fr]">
               <dt className="font-semibold">{term}</dt>
-              <dd className="text-ash">{text}</dd>
+              <dd className="text-muted">{text}</dd>
             </div>
           ))}
         </dl>
       );
     case "examples":
       return (
-        <dl className="mt-6 grid gap-5 rounded-2xl bg-snow p-6 text-charcoal">
+        <dl className="mt-6 grid gap-5 rounded-2xl bg-sky p-6">
           {block.items.map(({ label, text }) => (
             <div key={label}>
-              <dt className="text-sm text-charcoal/65">{label}</dt>
+              <dt className="text-sm font-extrabold text-green">{label}</dt>
               <dd className="mt-1">{text}</dd>
             </div>
           ))}
@@ -63,7 +64,7 @@ export default async function LessonPage({ params }: Props) {
   const { course, lesson, content, next } = await find(params);
 
   return (
-    <div className="shell grid gap-16 pt-32 pb-28 lg:grid-cols-[minmax(0,42rem)_1fr] lg:gap-24">
+    <div className="shell grid gap-14 py-10 lg:grid-cols-[19rem_minmax(0,43rem)] lg:gap-20 lg:py-14">
       <article className="text-[1.0625rem]">
         <h1 className="text-display text-balance">{lesson.title}</h1>
         <div className="mt-6">
@@ -80,10 +81,13 @@ export default async function LessonPage({ params }: Props) {
           quiz={content.quiz}
         />
       </article>
-      <aside aria-label="Курсийн хичээлүүд" className="lg:sticky lg:top-28 lg:self-start">
-        <Link href={`/courses/${course.slug}`} className="mb-3 inline-flex min-h-11 items-center text-lg hover:underline">
+      <aside aria-label="Курсийн хичээлүүд" className="lg:sticky lg:top-28 lg:order-first lg:self-start">
+        <Link href={`/courses/${course.slug}`} className="inline-flex min-h-11 items-center text-lg font-extrabold hover:underline">
           {course.title}
         </Link>
+        <div className="mt-1 mb-4">
+          <CourseProgress course={course.slug} lessons={course.lessons.map(({ slug }) => slug)} />
+        </div>
         <LessonList
           course={course.slug}
           current={lesson.slug}

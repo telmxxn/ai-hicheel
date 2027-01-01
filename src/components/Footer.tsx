@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { courses } from "@/data/courses";
+import { Mark } from "./Mark";
 
 export function Footer() {
   return (
-    <footer className="mx-1.5 mb-1.5 rounded-[0.625rem] border border-snow/8 bg-graphite">
-      <div className="shell grid gap-10 py-14 md:grid-cols-2">
+    <footer className="bg-ink text-white">
+      <div className="shell flex flex-wrap justify-between gap-10 py-12">
         <div>
-          <p className="text-lg font-semibold tracking-tight">AI хичээл</p>
-          <p className="mt-2 max-w-[36ch] text-ash">
-            Анхлан суралцагчдад зориулсан монгол хичээл.
+          <p className="flex items-center gap-2.5 text-lg font-extrabold">
+            <Mark />
+            AI хичээл
           </p>
+          <p className="mt-3 max-w-[34ch]">Анхлан суралцагчдад зориулсан монгол хичээл.</p>
         </div>
         <nav aria-label="Бүх курс">
           <ul>
@@ -17,7 +19,7 @@ export function Footer() {
               <li key={slug}>
                 <Link
                   href={`/courses/${slug}`}
-                  className="inline-flex min-h-11 items-center decoration-2 underline-offset-8 hover:underline"
+                  className="inline-flex min-h-11 items-center font-bold underline-offset-4 hover:underline"
                 >
                   {title}
                 </Link>

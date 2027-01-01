@@ -33,8 +33,8 @@ export function Practice({ id, next, nextLabel, practice, quiz }: PracticeProps)
   return (
     <>
       <section className="mt-14">
-        <h2 className="text-2xl tracking-tight">Өөрөө турш</h2>
-        <label htmlFor={field} className="mt-3 block text-ash">
+        <h2 className="text-2xl font-extrabold">Өөрөө турш</h2>
+        <label htmlFor={field} className="mt-3 block text-muted">
           {practice}
         </label>
         <textarea
@@ -44,18 +44,18 @@ export function Practice({ id, next, nextLabel, practice, quiz }: PracticeProps)
             setText(event.target.value);
             setCopied("no");
           }}
-          className="mt-4 min-h-36 w-full rounded-xl border border-snow/25 bg-graphite p-4"
+          className="mt-4 min-h-36 w-full rounded-xl border-2 border-edge bg-white p-4"
         />
         <button type="button" onClick={copy} disabled={!text.trim()} className="pill mt-2 disabled:cursor-default disabled:opacity-45">
           {copied === "yes" ? "Хуулсан" : "Хуулах"}
         </button>
-        <p role="status" className="mt-2 text-sm text-ash">
+        <p role="status" className="mt-2 text-sm text-muted">
           {copied === "failed" && "Хуулж чадсангүй. Текстээ сонгоод Ctrl+C дарна уу."}
         </p>
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl tracking-tight">Ойлгосноо шалга</h2>
+        <h2 className="text-2xl font-extrabold">Ойлгосноо шалга</h2>
         <p className="mt-3">{quiz.question}</p>
         <div className="mt-4 grid gap-2">
           {quiz.options.map((option, index) => (
@@ -64,8 +64,8 @@ export function Practice({ id, next, nextLabel, practice, quiz }: PracticeProps)
               type="button"
               aria-pressed={choice === index}
               onClick={() => setChoice(index)}
-              className={`min-h-13 rounded-xl border px-4 py-3 text-left hover:border-snow ${
-                choice !== index ? "border-snow/25" : right ? "border-good bg-good/10" : "border-bad bg-bad/10"
+              className={`min-h-13 rounded-xl border-2 px-4 py-3 text-left font-bold hover:border-ink ${
+                choice !== index ? "border-edge" : right ? "border-good bg-good/10" : "border-bad bg-bad/10"
               }`}
             >
               {option}
@@ -83,7 +83,7 @@ export function Practice({ id, next, nextLabel, practice, quiz }: PracticeProps)
           markDone(id);
           router.push(next);
         }}
-        className="mt-6 min-h-12 rounded-xl bg-blue px-6 font-medium hover:bg-blue-deep"
+        className="button mt-6"
       >
         {nextLabel}
       </button>
