@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { CourseProgress } from "@/components/CourseProgress";
 import { LessonList } from "@/components/LessonList";
 import { courses, findCourse } from "@/data/courses";
+import { selling } from "@/data/server";
 import { coursePhoto } from "@/photos";
 
 export const dynamicParams = false;
@@ -34,7 +35,9 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
               </Link>
             ) : (
               <p className="mt-7 max-w-[48ch] font-bold">
-                Курсийг бэлтгэж байна. Нээгдэхэд QPay-ээр төлж авна.
+                {selling
+                  ? "Хэрэгтэй хичээлээ сонгоод QPay-ээр төлнө. Хичээл бүрийг тусад нь авна."
+                  : "Курсийг бэлтгэж байна. Нээгдэхэд хичээл бүрийг тусад нь QPay-ээр төлж авна."}
               </p>
             )}
           </div>
@@ -54,7 +57,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
         </div>
         <LessonList
           course={slug}
-          lessons={lessons.map(({ slug, title, minutes, content }) => ({ slug, title, minutes, open: !!content }))}
+          lessons={lessons.map(({ slug, title, minutes, price, content }) => ({ slug, title, minutes, price, open: !!content }))}
         />
       </section>
     </>

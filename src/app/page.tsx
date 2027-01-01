@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { LiveChat } from "@/components/LiveChat";
 import { PromptLab } from "@/components/PromptLab";
-import { courses, firstLesson } from "@/data/courses";
+import { courses, firstLesson, tugrug } from "@/data/courses";
+import { selling } from "@/data/server";
 import { cafe, city, coursePhoto } from "@/photos";
 
 const audience = [
@@ -17,7 +18,10 @@ const questions = [
   ["Англи хэл мэдэх үү?", "Хичээл, жишээ, дадлага бүгд монгол хэл дээр. AI туслахтай ч монголоор бичиж болно."],
   ["Ямар AI хэрэгсэл хэрэгтэй вэ?", "ChatGPT, Claude, Gemini-ийн аль нэг нь хангалттай. Утсаараа ч хийж болно."],
   ["Аль хичээл нь үнэгүй вэ?", "«AI-ийн эхлэл» курсийн гурван хичээл үнэгүй, бүртгэлгүй нээлттэй."],
-  ["Бусад курс хэзээ нээгдэх вэ?", "Одоо бэлтгэж байна. Үнэ, нээх өдрийг тогтсоных нь дараа энд бичнэ."],
+  ["Бусад хичээл ямар үнэтэй вэ?", "Хичээл бүр 20,000₮-50,000₮. Зөвхөн хэрэгтэй хичээлээ авч болно."],
+  selling
+    ? ["Яаж төлөх вэ?", "Имэйлээр бүртгүүлээд, хичээлээ сонгож QPay-ээр төлнө. Төлмөгц хичээл нээгдэнэ."]
+    : ["Төлбөртэй хичээл хэзээ нээгдэх вэ?", "Одоо бэлтгэж байна. Нээгдэхэд QPay-ээр төлнө."],
 ];
 
 const steps = [
@@ -82,7 +86,7 @@ export default function HomePage() {
                     {lessons.length} хичээл, {lessons.reduce((sum, { minutes }) => sum + minutes, 0)} мин
                   </span>
                   <span className={`rounded-lg px-3 py-1 ${free ? "bg-green text-white" : "bg-line"}`}>
-                    {free ? "Үнэгүй" : "Удахгүй"}
+                    {free ? "Үнэгүй" : selling ? `${tugrug(Math.min(...lessons.map(({ price }) => price ?? 0)))}-өөс` : "Удахгүй"}
                   </span>
                 </p>
               </div>

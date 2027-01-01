@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test server/api.test.ts",
+    "server": "node server/build.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.1",
@@ -16,12 +18,15 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@netlify/blobs": "^11.1.15",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "jose": "^6.3.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

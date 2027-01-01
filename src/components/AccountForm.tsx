@@ -14,7 +14,8 @@ const words: Record<Mode, { title: string; submit: string }> = {
 const field = "mt-2 block min-h-12 w-full rounded-xl border border-edge bg-white px-4";
 const link = "inline-flex min-h-11 items-center underline underline-offset-4 hover:no-underline";
 
-export function AccountForm() {
+export function AccountForm({ embedded = false }: { embedded?: boolean }) {
+  const Title = embedded ? "h2" : "h1";
   const [mode, setMode] = useState<Mode>("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -48,7 +49,7 @@ export function AccountForm() {
 
   return (
     <div className="max-w-md">
-      <h1 className="text-display">{words[mode].title}</h1>
+      <Title className={embedded ? "text-2xl font-bold" : "text-display"}>{words[mode].title}</Title>
       <p className="mt-4 text-muted">
         {mode === "reset"
           ? "Имэйлээ бичвэл шинэ нууц үг тохируулах холбоос илгээнэ."

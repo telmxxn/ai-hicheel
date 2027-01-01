@@ -3,17 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseProgress } from "@/components/CourseProgress";
 import { LessonList } from "@/components/LessonList";
-import { Practice } from "@/components/Practice";
-import { courses, findCourse, type Block } from "@/data/courses";
+import { LessonBody } from "@/components/LessonBody";
+import { PaidLesson } from "@/components/PaidLesson";
+import { courses, findCourse } from "@/data/courses";
 
 type Props = PageProps<"/courses/[course]/[lesson]">;
 
 export const dynamicParams = false;
 
-/** Only lessons that are open to read get a page. */
+/** A paid lesson's page sells it; its text comes from the payment server. */
 export const generateStaticParams = () =>
   courses.flatMap(({ slug, lessons }) =>
-    lessons.filter(({ content }) => content).map((lesson) => ({ course: slug, lesson: lesson.slug })),
+    lessons.filter(({ content, price }) => content || price).map((lesson) => ({ course: slug, lesson: lesson.slug })),
   );
 
 async function find(params: Props["params"]) {
@@ -21,65 +22,31 @@ async function find(params: Props["params"]) {
   const course = findCourse(courseSlug);
   const index = course?.lessons.findIndex(({ slug }) => slug === lessonSlug) ?? -1;
   const lesson = course?.lessons[index];
-  if (!course || !lesson?.content) notFound();
-  return { course, lesson, content: lesson.content, next: course.lessons[index + 1] };
+  if (!course || !(lesson?.content || lesson?.price)) notFound();
+  return { course, lesson, next: course.lessons[index + 1] };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: (await find(params)).lesson.title };
 }
 
-function BlockView({ block }: { block: Block }) {
-  switch (block.type) {
-    case "text":
-      return <p className="mt-4">{block.text}</p>;
-    case "heading":
-      return <h2 className="mt-10 text-2xl font-bold">{block.text}</h2>;
-    case "points":
-      return (
-        <dl className="mt-4 border-t border-line">
-          {block.items.map(({ term, text }) => (
-            <div key={term} className="grid gap-x-6 border-b border-line py-3 sm:grid-cols-[11rem_1fr]">
-              <dt className="font-semibold">{term}</dt>
-              <dd className="text-muted">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      );
-    case "examples":
-      return (
-        <dl className="mt-6 grid gap-5 rounded-2xl bg-mist p-6">
-          {block.items.map(({ label, text }) => (
-            <div key={label}>
-              <dt className="text-sm font-bold text-green">{label}</dt>
-              <dd className="mt-1">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      );
-  }
-}
-
 export default async function LessonPage({ params }: Props) {
-  const { course, lesson, content, next } = await find(params);
+  const { course, lesson, next } = await find(params);
+  const body = {
+    id: `${course.slug}/${lesson.slug}`,
+    next: `/courses/${course.slug}${next ? `/${next.slug}` : ""}`,
+    nextLabel: next ? "Дуусгаад дараагийнх руу" : "Курсийг дуусгах",
+  };
 
   return (
     <div className="shell grid gap-14 py-10 lg:grid-cols-[19rem_minmax(0,43rem)] lg:gap-20 lg:py-14">
       <article className="text-[1.0625rem]">
         <h1 className="text-display text-balance">{lesson.title}</h1>
-        <div className="mt-6">
-          {content.blocks.map((block, index) => (
-            <BlockView key={index} block={block} />
-          ))}
-        </div>
-        <Practice
-          key={lesson.slug}
-          id={`${course.slug}/${lesson.slug}`}
-          next={`/courses/${course.slug}${next ? `/${next.slug}` : ""}`}
-          nextLabel={next ? "Дуусгаад дараагийнх руу" : "Курсийг дуусгах"}
-          practice={content.practice}
-          quiz={content.quiz}
-        />
+        {lesson.content ? (
+          <LessonBody {...body} content={lesson.content} />
+        ) : (
+          <PaidLesson {...body} key={body.id} price={lesson.price!} minutes={lesson.minutes} />
+        )}
       </article>
       <aside aria-label="Курсийн хичээлүүд" className="lg:sticky lg:top-28 lg:order-first lg:self-start">
         <Link href={`/courses/${course.slug}`} className="inline-flex min-h-11 items-center text-lg font-bold hover:underline">
@@ -91,7 +58,7 @@ export default async function LessonPage({ params }: Props) {
         <LessonList
           course={course.slug}
           current={lesson.slug}
-          lessons={course.lessons.map(({ slug, title, minutes, content }) => ({ slug, title, minutes, open: !!content }))}
+          lessons={course.lessons.map(({ slug, title, minutes, price, content }) => ({ slug, title, minutes, price, open: !!content }))}
         />
       </aside>
     </div>

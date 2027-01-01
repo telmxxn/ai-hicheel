@@ -121,6 +121,13 @@ export async function signOut() {
   clearDone();
 }
 
+/** Proves to the payment server who is asking. */
+export async function idToken() {
+  const { auth } = await connect();
+  if (!auth.currentUser) throw new Error("Signed out");
+  return auth.currentUser.getIdToken();
+}
+
 export async function resetPassword(email: string) {
   const { auth, sdk } = await connect();
   await sdk.sendPasswordResetEmail(auth, email);

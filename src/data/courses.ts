@@ -14,6 +14,8 @@ export interface Lesson {
   slug: string;
   title: string;
   minutes: number;
+  /** In tugrug. Missing for free lessons. The payment server charges this same number. */
+  price?: number;
   /** Missing until the lesson is open to read. Never put paid text here: it ships to the browser. */
   content?: LessonContent;
 }
@@ -122,11 +124,11 @@ export const courses: Course[] = [
       "Өдөр бүр цаг авдаг бичиг, хүснэгт, тайлангийн ажлаа хөнгөлнө. Курсийн төгсгөлд өөрийн бэлэн промптын сантай болно.",
     free: false,
     lessons: [
-      { slug: "imeil", title: "Имэйл, албан бичиг", minutes: 12 },
-      { slug: "tovchloh", title: "Урт текст товчлох", minutes: 10 },
-      { slug: "excel", title: "Excel-ийн томьёо бичүүлэх", minutes: 15 },
-      { slug: "hural", title: "Хурлын тэмдэглэл, төлөвлөгөө", minutes: 12 },
-      { slug: "promptiin-san", title: "Өөрийн промптын сан", minutes: 14 },
+      { slug: "imeil", title: "Имэйл, албан бичиг", minutes: 12, price: 25_000 },
+      { slug: "tovchloh", title: "Урт текст товчлох", minutes: 10, price: 20_000 },
+      { slug: "excel", title: "Excel-ийн томьёо бичүүлэх", minutes: 15, price: 50_000 },
+      { slug: "hural", title: "Хурлын тэмдэглэл, төлөвлөгөө", minutes: 12, price: 30_000 },
+      { slug: "promptiin-san", title: "Өөрийн промптын сан", minutes: 14, price: 35_000 },
     ],
   },
   {
@@ -137,14 +139,16 @@ export const courses: Course[] = [
       "Пост, зураг, богино видеоны санаанаас нийтлэхэд бэлэн материал хүртэл ажиллана. Жижиг бизнес, контент хийдэг хүнд тохирно.",
     free: false,
     lessons: [
-      { slug: "sanaa", title: "Контентын санаа гаргах", minutes: 10 },
-      { slug: "hev-mayag", title: "Өөрийн хэв маягаар бичүүлэх", minutes: 14 },
-      { slug: "zurag", title: "Зургийн промпт бичих", minutes: 15 },
-      { slug: "buteegdehuun", title: "Бүтээгдэхүүний зураг", minutes: 15 },
-      { slug: "video", title: "Видеоны зохиол, зурагт төлөвлөгөө", minutes: 16 },
+      { slug: "sanaa", title: "Контентын санаа гаргах", minutes: 10, price: 20_000 },
+      { slug: "hev-mayag", title: "Өөрийн хэв маягаар бичүүлэх", minutes: 14, price: 30_000 },
+      { slug: "zurag", title: "Зургийн промпт бичих", minutes: 15, price: 40_000 },
+      { slug: "buteegdehuun", title: "Бүтээгдэхүүний зураг", minutes: 15, price: 50_000 },
+      { slug: "video", title: "Видеоны зохиол, зурагт төлөвлөгөө", minutes: 16, price: 45_000 },
     ],
   },
 ];
+
+export const tugrug = (amount: number) => `${amount.toLocaleString("en-US")}₮`;
 
 export const findCourse = (slug: string) =>
   courses.find((course) => course.slug === slug);
