@@ -19,7 +19,7 @@ npm run dev
 ## Бүртгэл (Firebase)
 
 Бүртгэл, үзсэн хичээлийг Firebase Authentication болон Firestore-д хадгална.
-`src/data/firebase-config.ts` хоосон үед сайт бүртгэлгүй ажиллана.
+`src/data/firebase-config.ts` дахь `live`-ийг `null` болговол сайт бүртгэлгүй ажиллана.
 
 1. Firebase төсөл үүсгээд Authentication → Email/Password-ыг асаана.
 2. Firestore Database үүсгээд Rules хэсэгт `firestore.rules`-ийг хуулна.
